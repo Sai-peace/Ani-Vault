@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniVault | Home</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        background-color: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #fbbf24;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        font-size: 1.5em;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      .nav-links a.active {
+        color: #fbbf24;
+        transform: scale(1.2);
+      }
+
+      .nav-links a:hover {
+        color: #fbbf24;
+        transform: scale(1.2);
+      }
+      .hero {
+        background: url("https://wallpapers.com/images/hd/anime-collage-1920-x-1080-wallpaper-fwx8xyvh2rd4ju8n.jpg")
+          center/cover no-repeat;
+        height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .hero h1 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        background-color: #6f24fb;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #fbbf24;
+      }
+
+      .featured-categories {
+        padding: 60px 10%;
+        background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
+        text-align: center;
+      }
+
+      .featured-categories h2 {
+        font-size: 2rem;
+        margin-bottom: 40px;
+        color: #0f172a;
+      }
+
+      .category-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .category-card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        position: relative;
+      }
+
+      .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(206, 186, 136, 0.4);
+      }
+
+      .category-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .category-card h3 {
+        margin: 15px 0 10px;
+        color: #1e293b;
+        font-size: 1.2rem;
+      }
+
+      .category-card button {
+        background-color: #4f46e5;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        cursor: pointer;
+      }
+
+      .category-card button:hover {
+        background-color: #fbbf24;
+        color: #0f172a;
+      }
+
+      .featured-products {
+        background: #f8fafc;
+        padding: 3rem 1rem;
+        text-align: center;
+      }
+
+      .featured-products h2 {
+        color: #1e293b;
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .product-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .trending-products {
+        background-color: #f8fafc;
+        text-align: center;
+      }
+
+      .trending-products h2 {
+        font-size: 2rem;
+        margin-bottom: 40px;
+        color: #0f172a;
+      }
+
+      .product-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(206, 186, 136, 0.4);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .product-card h3 {
+        color: #1e293b;
+        font-size: 1.2rem;
+        margin-top: 1rem;
+      }
+
+      .price {
+        color: #4f46e5;
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .product-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .add-cart {
+        background: #4f46e5;
+        color: white;
+        text-decoration: none;
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .add-cart:hover {
+        background: #fbbf24;
+        color: #1e293b;
+      }
+
+      .wishlist {
+        font-size: 1.5rem;
+        color: #fbbf24;
+        text-decoration: none;
+        transition: color 0.3s ease, transform 0.2s ease;
+      }
+
+      .wishlist:hover {
+        color: #e11d48;
+      }
+
+      .newsletter {
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 3rem 1rem;
+        margin-top: 20px;
+      }
+
+      .newsletter-content h2 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2rem;
+        color: #fbbf24;
+        margin-bottom: 0.5rem;
+      }
+
+      .newsletter-content p {
+        font-family: "Orbitron", sans-serif;
+        color: #f8fafc;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .newsletter-form {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .newsletter-form input {
+        padding: 0.8rem 1rem;
+        border: none;
+        border-radius: 8px;
+        width: 280px;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .newsletter-form button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .newsletter-form button:hover {
+        background: #fbbf24;
+        color: #1e293b;
+      }
+
+      .footer {
+        background-color: #0f172a;
+        color: #f8fafc;
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+
+      .footer-links {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-links a {
+        color: #fbbf24;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #4f46e5;
+      }
+
+      .footer p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 1024px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .featured-container,
+        .product-container {
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .newsletter-content h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        nav .icons {
+          justify-content: center;
+        }
+
+        .hero {
+          padding: 6rem 1rem;
+          text-align: center;
+          height: 50vh;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .hero .btn {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .featured-container {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .product-container {
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+
+        .product-card {
+          width: 100%;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .newsletter-form input {
+          width: 90%;
+        }
+
+        .newsletter-form button {
+          width: 90%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+
+        .hero p {
+          font-size: 0.9rem;
+        }
+
+        .product-container {
+          grid-template-columns: 1fr;
+        }
+
+        .newsletter-form input,
+        .newsletter-form button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">AniVault</div>
+        <ul class="nav-links">
+          <li>
+            <a href="index.html" title="Home" class="active"
+              ><i class="fa-solid fa-house"></i
+            ></a>
+          </li>
+          <li>
+            <a href="shop.html" title="Shop"
+              ><i class="fa-solid fa-store"></i
+            ></a>
+          </li>
+          <li>
+            <a href="wishlist.html" title="Wishlist"
+              ><i class="fa-solid fa-heart"></i
+            ></a>
+          </li>
+          <li>
+            <a href="cart.html" title="Cart"
+              ><i class="fa-solid fa-cart-shopping"></i
+            ></a>
+          </li>
+          <li>
+            <a href="signin.html" title="Sign In"
+              ><i class="fa-solid fa-user"></i
+            ></a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Enter the Vault of Anime & Collectibles</h1>
+        <p>Your one-stop shop for anime, manga, cards, and merch.</p>
+        <a href="shop.html" class="btn">Shop Now</a>
+      </div>
+    </section>
+
+    <section class="featured-categories">
+      <h2>Featured Categories</h2>
+
+      <div class="category-container">
+        <div class="category-card">
+          <img
+            src="anime and manga.jpg"
+            alt="Anime & Manga"
+          />
+          <h3>Anime & Manga</h3>
+          <button>Shop Now</button>
+        </div>
+
+        <div class="category-card">
+          <img
+            src="card games.jpg"
+            alt="Card Games"
+          />
+          <h3>Card Games</h3>
+          <button>Shop Now</button>
+        </div>
+
+        <div class="category-card">
+          <img
+            src="anime merch.jpg"
+            alt="Anime Merch"
+          />
+          <h3>Anime Merch</h3>
+          <button>Shop Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trending-products">
+      <h2>Trending Products</h2>
+
+      <div class="product-container">
+        <div class="product-card">
+          <img
+            src="picture1.jpg"
+            alt="Naruto Hoodie"
+          />
+          <h3>Naruto Hoodie</h3>
+          <p class="price">₦12,000</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="picture2.jpg"
+            alt="Attack on Titan Manga Vol. 1"
+          />
+          <h3>Attack on Titan Manga Vol. 1</h3>
+          <p class="price">₦4,500</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="picture3.webp"
+            alt="One Piece Trading Cards"
+          />
+          <h3>One Piece Trading Cards</h3>
+          <p class="price">₦6,800</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="picture4.jpg"
+            alt="Demon Slayer Poster"
+          />
+          <h3>Demon Slayer Poster</h3>
+          <p class="price">₦3,200</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="picture5.webp"
+            alt="Attack on Titan Keychain"
+          />
+          <h3>Attack on Titan Keychain</h3>
+          <p class="price">₦4,999</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img
+            src="picture6.jpg"
+            alt="One Piece Mug"
+          />
+          <h3>One Piece Mug</h3>
+          <p class="price">₦14,999</p>
+          <div class="product-actions">
+            <a href="cart.html" class="add-cart">Add to Cart</a>
+            <a href="wishlist.html" class="wishlist"
+              ><i class="fa fa-heart"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-content">
+        <h2>Join the Vault!</h2>
+        <p>
+          Subscribe to get the latest anime drops, card releases, and merch
+          discounts.
+        </p>
+
+        <form action="#" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="signin.html">Sign In</a>
+          <a href="aboutus.html">About</a>
+          <a href="contactus.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+
+        <p class="copyright">© 2025 AniVault. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | AniVault</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        background-color: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #fbbf24;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        font-size: 1.5em;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #fbbf24;
+        transform: scale(1.2);
+      }
+      .about-hero {
+        background: linear-gradient(
+            rgba(15, 23, 42, 0.7),
+            rgba(15, 23, 42, 0.7)
+          ),
+          url("https://media.istockphoto.com/id/1954480844/photo/colorful-signs-and-billboards-in-akihabara-a-shopping-district-famous-for-its-anime-manga.jpg?s=612x612&w=0&k=20&c=N8RMIwdz5pP5H4XSoDhhKvC0DBIVOYkpP6VRDWQDfH0=")
+            center/cover no-repeat;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+      }
+
+      .about-hero .hero-text h1 {
+        font-family: orbitron, sans-serif;
+        color: #fbbf24;
+        font-size: 2.8rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        margin-bottom: 0.5rem;
+      }
+
+      .about-hero .hero-text p {
+        font-size: 1.1rem;
+        color: #e2e8f0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+      }
+
+      .about-content {
+        display: flex;
+        gap: 25px;
+        max-width: 1000px;
+        margin: 3rem auto;
+        text-align: center;
+        padding: 0 1.5rem;
+      }
+
+      .content-one h2, .content-two h2 {
+        color: #192153;
+        margin-bottom: 0.5rem;
+      }
+
+      .content-one p, .content-two p {
+        line-height: 1.7;
+        color: #1e293b;
+        margin-bottom: 2rem;
+      }
+
+      .cta {
+        margin-top: 2rem;
+        margin-left: 45%;
+        margin-bottom: 50px;
+      }
+
+      .cta-btn {
+        background: #1a2da9;
+        color: white;
+        text-decoration: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .cta-btn:hover {
+        background: #fbbf24;
+        color: #0f172a;
+      }
+
+      .footer {
+        background-color: #0f172a;
+        color: #f8fafc;
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+
+      .footer-links {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-links a {
+        color: #fbbf24;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #4f46e5;
+      }
+
+      .footer p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .about-hero .hero-text h1 {
+          font-size: 2rem;
+        }
+
+        .navbar {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .cta {
+        margin-top: 2rem;
+        margin-left: 220px;
+      }
+      }
+
+      @media (max-width: 480px) {
+        .cta-btn {
+          padding: 0.6rem 1.4rem;
+          font-size: 0.9rem;
+        }
+
+        .cta {
+        margin-top: 2rem;
+        margin-left: 110px;
+      }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">AniVault</div>
+        <ul class="nav-links">
+          <li>
+            <a href="index.html" title="Home"
+              ><i class="fa-solid fa-house"></i
+            ></a>
+          </li>
+          <li>
+            <a href="shop.html" title="Shop"
+              ><i class="fa-solid fa-store"></i
+            ></a>
+          </li>
+          <li>
+            <a href="wishlist.html" title="Wishlist"
+              ><i class="fa-solid fa-heart"></i
+            ></a>
+          </li>
+          <li>
+            <a href="cart.html" title="Cart"
+              ><i class="fa-solid fa-cart-shopping"></i
+            ></a>
+          </li>
+          <li>
+            <a href="signin.html" title="Sign In"
+              ><i class="fa-solid fa-user"></i
+            ></a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="about-hero">
+      <div class="hero-text">
+        <h1>About AniVault</h1>
+        <p>Your world of anime, manga, and collectibles—all in one place.</p>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="content-one">
+        <h2>Our Story</h2>
+        <p>
+          AniVault was born from the love of anime culture and the passion to
+          bring fans closer to their favorite worlds. From classic series to
+          new-gen titles, we’ve curated the ultimate collection for every otaku
+          and collector.
+        </p>
+      </div>
+
+      <div class="content-two">
+        <h2>Our Mission</h2>
+        <p>
+          We aim to create a vault of authentic anime merch, mangas, and posters
+          that let fans express their passion proudly. AniVault is where
+          nostalgia meets creativity—built by fans, for fans.
+        </p>
+      </div>
+    </section>
+
+    <div class="cta">
+        <a href="shop.html" class="cta-btn">Shop Now</a>
+      </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="signin.html">Sign In</a>
+          <a href="aboutus.html">About</a>
+          <a href="contactus.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+
+        <p class="copyright">© 2025 AniVault. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

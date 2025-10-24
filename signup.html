@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniVault | Sign In</title>
+
+    <link rel="stylesheet" href="css/signin.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(to left, #0f172a, #1e293b);
+        color: #f8fafc;
+        min-height: 100vh;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        background-color: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #fbbf24;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        font-size: 1.5em;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      .nav-links a.active {
+        color: #fbbf24;
+        transform: scale(1.2);
+      }
+
+      .nav-links a:hover {
+        color: #fbbf24;
+        transform: scale(1.2);
+      }
+
+      .signup-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5rem 1rem;
+        min-height: 80vh;
+      }
+
+      .signup-box {
+        background: rgba(213, 208, 221, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.6);
+      }
+
+      .signup-box h2 {
+        font-family: "Orbitron", sans-serif;
+        color: #fbbf24;
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .signup-box p {
+        color: #cbd5e1;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .input-group {
+        text-align: left;
+        margin-bottom: 1.5rem;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #f8fafc;
+        font-weight: 500;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        background: rgba(15, 23, 42, 0.8);
+        color: #f8fafc;
+        font-size: 1rem;
+      }
+
+      .signup-btn {
+        width: 100%;
+        padding: 0.9rem;
+        border: none;
+        border-radius: 8px;
+        background-color: #4f46e5;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .signup-btn:hover {
+        background-color: #fbbf24;
+        color: #0f172a;
+        transform: scale(1.03);
+      }
+
+      .signup-text {
+        margin-top: 1.5rem;
+        color: #cbd5e1;
+      }
+
+      .signup-text a {
+        color: #fbbf24;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .signup-text a:hover {
+        color: #4f46e5;
+      }
+
+      .footer {
+        background-color: #0f172a;
+        color: #f8fafc;
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+
+      .footer-links {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-links a {
+        color: #fbbf24;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #4f46e5;
+      }
+
+      .footer p {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 600px) {
+        .navbar {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.8rem;
+          padding: 1rem;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+
+        .nav-links a {
+          font-size: 1.2rem;
+        }
+
+        .signup-section {
+          padding: 3rem 1rem;
+        }
+
+        .signup-box {
+          width: 95%;
+          padding: 2rem 1.2rem;
+        }
+
+        .signup-box h2 {
+          font-size: 1.4rem;
+        }
+
+        .signup-box p {
+          font-size: 0.9rem;
+        }
+
+        .input-group input {
+          font-size: 0.95rem;
+          padding: 0.7rem 0.9rem;
+          width: 95%;
+        }
+
+        .signup-btn {
+          font-size: 1rem;
+          padding: 0.8rem;
+        }
+      }
+
+      @media (min-width: 600px) and (max-width: 1024px) {
+        .navbar {
+          padding: 1rem 1.5rem;
+        }
+
+        .signup-box {
+          max-width: 480px;
+          padding: 2.5rem;
+        }
+
+        .signup-box h2 {
+          font-size: 1.7rem;
+        }
+
+        .signup-btn {
+          font-size: 1.05rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .signup-section {
+          padding: 6rem 2rem;
+        }
+
+        .signup-box {
+          max-width: 460px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">AniVault</div>
+      <ul class="nav-links">
+        <li>
+          <a href="index.html" title="Home"
+            ><i class="fa-solid fa-house"></i
+          ></a>
+        </li>
+        <li>
+          <a href="shop.html" title="Shop"><i class="fa-solid fa-store"></i></a>
+        </li>
+        <li>
+          <a href="wishlist.html" title="Wishlist"
+            ><i class="fa-solid fa-heart"></i
+          ></a>
+        </li>
+        <li>
+          <a href="cart.html" title="Cart"
+            ><i class="fa-solid fa-cart-shopping"></i
+          ></a>
+        </li>
+        <li>
+          <a href="signin.html" title="Sign In" class="active"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="signup-section">
+      <div class="signup-box">
+        <h2>Create Account</h2>
+        <p>Create account to explore AniVault better!</p>
+
+        <form action="#" class="signup-form">
+          <div class="input-group">
+            <label for="Fullname">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your fullname"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="Username">Username</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Pick your Username"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm Password*</label>
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="signup-btn">
+            <i class="fa fa-right-to-bracket"></i> Create Account
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="wishlist.html">Wishlist</a>
+          <a href="cart.html">Cart</a>
+          <a href="signin.html">Sign In</a>
+          <a href="aboutus.html">About</a>
+          <a href="contactus.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+
+        <p class="copyright">© 2025 AniVault. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

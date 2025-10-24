@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniVault | Wishlist</title>
+
+    <link rel="stylesheet" href="css/shop.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+  .navbar {
+        position: sticky;
+        top: 0;
+        background-color: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 2rem;
+        z-index: 100;
+  }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #fbbf24;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        font-size: 1.5em;
+        transition: color 0.3s ease, transform 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+      color: #fbbf24;
+      transform: scale(1.2);
+}
+
+.shop-banner {
+  background: linear-gradient(
+      rgba(10, 18, 37, 0.65)
+    ),
+    url("https://fiverr-res.cloudinary.com/images/t_main1,q_auto,f_auto,q_auto,f_auto/gigs/145438904/original/2384ed2070a55a6ff2e49de22c619682ed1d9e15/design-an-outstanding-youtube-banner-gaming-or-anime-style.png")
+      center/cover no-repeat;
+  text-align: center;
+  color: white;
+  padding: 100px 20px;
+}
+
+.shop-banner h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2.5rem;
+  color: #fbbf24;
+  margin-bottom: 10px;
+}
+
+.shop-banner p {
+  font-size: 1.1rem;
+  color: #f8fafc;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  padding: 0 10% 60px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(206, 186, 136, 0.4);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 240px;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  color: #1e293b;
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+}
+
+.price {
+  color: #4f46e5;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.product-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: 0.3s ease;
+}
+
+.add-cart {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+.add-cart:hover {
+  background-color: #fbbf24;
+  color: #0f172a;
+}
+
+.trash {
+  background-color: #f8fafc;
+  color: #fbbf24;
+  border: 2px solid #fbbf24;
+}
+
+.trash:hover {
+  background-color: #fb0505;
+  color: #ffffff;
+  border-color: #fb0505;
+}
+
+.newsletter {
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 3rem 1rem;
+        margin-top: 20px;
+      }
+
+      .newsletter-content h2 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2rem;
+        color: #fbbf24;
+        margin-bottom: 0.5rem;
+      }
+
+      .newsletter-content p {
+        font-family: "Orbitron", sans-serif;
+        color: #f8fafc;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .newsletter-form {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .newsletter-form input {
+        padding: 0.8rem 1rem;
+        border: none;
+        border-radius: 8px;
+        width: 280px;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .newsletter-form button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .newsletter-form button:hover {
+        background: #fbbf24;
+        color: #1e293b;
+      }
+
+
+.footer {
+  background-color: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  color: #fbbf24;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #4f46e5;
+}
+
+.footer p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .shop-banner h1 {
+    font-size: 2rem;
+  }
+  .shop-banner p {
+    font-size: 1rem;
+  }
+  .shop-grid {
+    padding: 0 5% 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    gap: 18px;
+  }
+  .product-actions a {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+    </style>
+  </head>
+
+  <body>
+
+    <header class="navbar">
+      <div class="logo">AniVault</div>
+      <ul class="nav-links">
+        <a href="index.html"><i class="fa fa-home"></i></a>
+        <a href="shop.html"><i class="fa fa-store"></i></a>
+        <a href="wishlist.html" class="active"><i class="fa fa-heart"></i></a>
+        <a href="cart.html"><i class="fa fa-shopping-cart"></i></a>
+        <a href="signin.html"><i class="fa fa-user"></i></a>
+      </ul>
+    </header>
+
+    <section class="shop-banner">
+      <h1>Your Wishlist</h1>
+      <p>Keep track of all the anime merch, manga, and collectibles you love!</p>
+    </section>
+
+    <section class="shop-grid">
+      <div class="product-card">
+        <img src="naruto hoodie.jpg" alt="Naruto Hoodie" />
+        <h3>Naruto Hoodie</h3>
+        <p class="price">₦12,000</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="picture2.jpg"
+          alt="Attack on Titan Manga"
+        />
+        <h3>Attack on Titan Manga Vol. 1</h3>
+        <p class="price">₦8,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="one piece trading card.jpg"
+          alt="One Piece Trading Cards"
+        />
+        <h3>One Piece Trading Cards</h3>
+        <p class="price">₦6,800</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="picture4.jpg" alt="Demon Slayer Poster" />
+        <h3>Demon Slayer Poster</h3>
+        <p class="price">₦5,200</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="dragon ball z cd.jpg"
+          alt="Dragon Ball Z CD Collection"
+        />
+        <h3>Dragon Ball Z CD</h3>
+        <p class="price">₦13,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="bleach manga vol 1.jpg" alt="Bleach Manga Vol. 1" />
+        <h3>Bleach Manga Vol. 1</h3>
+        <p class="price">₦6,200</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="full metal alchemist.jpg"
+          alt="Fullmetal Alchemist Manga"
+        />
+        <h3>Fullmetal Alchemist Manga Vol. 1</h3>
+        <p class="price">₦8,000</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="picture6.jpg" alt="One Piece Mug" />
+        <h3>One Piece Mug</h3>
+        <p class="price">₦12,800</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="mha tshirt.jpg"
+          alt="My Hero Academia T-Shirt"
+        />
+        <h3>My Hero Academia T-Shirt</h3>
+        <p class="price">₦15,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="gathering card.jpg"
+          alt="Magic: The Gathering Deck"
+        />
+        <h3>Magic: The Gathering Deck</h3>
+        <p class="price">₦18,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="pokemon card.jpg"
+          alt="Pokemon Elite Trainer Deck"
+        />
+        <h3>Pokemon Elite Trainer Deck</h3>
+        <p class="price">₦9,000</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="tokyo revengers hoodie.jpg"
+          alt="Tokyo Revengers Hoodie"
+        />
+        <h3>Tokyo Revengers Hoodie</h3>
+        <p class="price">₦15,800</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="death note manga.jpg" alt="Death Note Vol.1" />
+        <h3>Death Note Manga Vol. 1</h3>
+        <p class="price">₦8,300</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="naruto face mask.jpg" alt="Naruto Face Mask" />
+        <h3>Naruto Face Mask</h3>
+        <p class="price">₦2,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="aot cap.jpg" alt="Attack on Titan Cap" />
+        <h3>AOT Cap</h3>
+        <p class="price">₦5,200</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"
+            ><i class="fa fa-trash"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="dragon ball super card game.jpg"
+          alt="Dragon Ball Card Game"
+        />
+        <h3>Dragon Ball Super Card Game</h3>
+        <p class="price">₦17,800</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="naruto poster.jpg"
+          alt="Naruto Shippuden Poster"
+        />
+        <h3>Naruto Shippuden Poster</h3>
+        <p class="price">₦5,100</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img
+          src="aot cd.jpg"
+          alt="Attack on Titan OST CD"
+        />
+        <h3>Attack on Titan OST CD</h3>
+        <p class="price">₦9,500</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+          <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="demon slayer cd.jpg" alt="Demon Slayer OST CD" />
+        <h3>Demon Slayer OST CD</h3>
+        <p class="price">₦9,800</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+         <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="one piece poster.jpg" alt="One Piece Poster" />
+        <h3>One Piece Poster</h3>
+        <p class="price">₦8,200</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+         <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="fire force mug.jpg" alt="Fire Force Mug" />
+        <h3>Fire Force Mug</h3>
+        <p class="price">₦12,900</p>
+        <div class="product-actions">
+          <a href="cart.html" class="add-cart"
+            ><i class="fa fa-shopping-cart"></i
+          ></a>
+         <a href="#" class="trash"><i class="fa fa-trash"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-content">
+        <h2>Join the Vault!</h2>
+        <p>
+          Subscribe to get the latest anime drops, card releases, and merch
+          discounts.
+        </p>
+
+        <form action="#" class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="cart.html">Cart</a>
+        <a href="signin.html">Sign In</a>
+        <a href="aboutus.html">About</a>
+        <a href="contactus.html">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      <p>&copy; 2025 AniVault. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
